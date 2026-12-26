@@ -72,18 +72,23 @@ export default function CVContent({
                 <li key={item.id || i}>
                   <span className="cv-year">{item.year}</span>
                   <div>
-                    <p>{cvEntryText(item, key, locale)}</p>
-                    {/^https?:\/\//.test(
-                      item.url || item.external_url || "",
-                    ) && (
-                      <a
-                        href={item.url || item.external_url}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        ↗
-                      </a>
-                    )}
+                    <p>
+                      {cvEntryText(item, key, locale)}
+                      {/^https?:\/\//.test(
+                        item.url || item.external_url || "",
+                      ) && (
+                        <>
+                          {" "}
+                          <a
+                            href={item.url || item.external_url}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            ↗
+                          </a>
+                        </>
+                      )}
+                    </p>
                   </div>
                 </li>
               ))}
