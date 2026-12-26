@@ -70,14 +70,99 @@ export function imageRatio(work: ArchiveWork) {
     ),
   );
 }
-// A skyline never fills older holes: later colours cannot jump back up a layer.
+/** Backfill within a small colour neighbourhood, never across older layers. */
+function phoneStrata(works: ArchiveWork[], width: number, seed: number) {
+  const gap = 4,
+    columns = 6;
+  const unit = (width - gap * (columns - 1)) / columns;
+  const sorted = [...works].sort(
+    (a, b) => colorPosition(a) - colorPosition(b) || a.id.localeCompare(b.id),
+  );
+  const placed: (Placement & { column: number; span: number })[] = [];
+  const heights = Array<number>(columns).fill(0);
+  let start = 0,
+    floor = 0;
+  while (start < sorted.length) {
+    const firstColor = colorPosition(sorted[start]);
+    let end = start + 1;
+    // Twelve works / 24 degrees bounds reordering; grey has its own layer.
+    while (
+      end < sorted.length &&
+      end - start < 12 &&
+      colorPosition(sorted[end]) - firstColor <= 24 &&
+      colorPosition(sorted[end]) < 360 === firstColor < 360
+    )
+      end++;
+    const pending = sorted.slice(start, end);
+    while (pending.length) {
+      let best:
+        | (Placement & { column: number; span: number; index: number })
+        | undefined;
+      pending.forEach((work, index) => {
+        const ratio = imageRatio(work);
+        const span = ratio >= 2.8 ? 3 : ratio >= 1.45 ? 2 : 1;
+        const w = unit * span + gap * (span - 1),
+          h = w / ratio;
+        for (let column = 0; column <= columns - span; column++) {
+          const obstacles = placed
+            .filter(
+              (p) => p.column < column + span && column < p.column + p.span,
+            )
+            .sort((a, b) => a.y - b.y);
+          let y = floor;
+          for (const obstacle of obstacles) {
+            if (y + h + gap <= obstacle.y + 0.01) break;
+            if (y < obstacle.y + obstacle.height + gap)
+              y = obstacle.y + obstacle.height + gap;
+          }
+          // Fill the earliest space, settling tall works before short neighbours.
+          if (
+            !best ||
+            y < best.y - 0.01 ||
+            (Math.abs(y - best.y) < 0.01 &&
+              (h > best.height + 0.01 ||
+                (Math.abs(h - best.height) < 0.01 && span > best.span) ||
+                (span === best.span &&
+                  Math.abs(h - best.height) < 0.01 &&
+                  index === best.index &&
+                  seed % 2 === 1)))
+          ) {
+            best = {
+              id: work.id,
+              x: column * (unit + gap),
+              y,
+              width: w,
+              height: h,
+              column,
+              span,
+              index,
+            };
+          }
+        }
+      });
+      const { index, ...box } = best!;
+      placed.push(box);
+      pending.splice(index, 1);
+      for (let c = box.column; c < box.column + box.span; c++)
+        heights[c] = Math.max(heights[c], box.y + box.height + gap);
+    }
+    floor = Math.min(...heights);
+    start = end;
+  }
+  // Keyboard navigation follows the visible reading order.
+  return placed
+    .sort((a, b) => a.y - b.y || a.x - b.x)
+    .map(({ id, x, y, width, height }) => ({ id, x, y, width, height }));
+}
+// Desktop keeps its strict colour order and never fills an older layer.
 export function strataLayout(
   works: ArchiveWork[],
   width: number,
   seed = 0,
 ): Placement[] {
-  const gap = width < 600 ? 4 : 6;
-  const columns = width < 600 ? 2 : width < 1100 ? 5 : 9;
+  if (width < 600) return phoneStrata(works, width, seed);
+  const gap = 6;
+  const columns = width < 1100 ? 5 : 9;
   const unit = (width - gap * (columns - 1)) / columns;
   const heights = Array<number>(columns).fill(0);
   let frontier = 0;

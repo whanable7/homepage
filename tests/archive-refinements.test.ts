@@ -17,7 +17,7 @@ import {
   ecosystemNodes,
   separateEcosystemNodes,
 } from "../src/lib/ecosystem-layout";
-import { strataLayout } from "../src/lib/layouts";
+import { imageRatio, strataLayout } from "../src/lib/layouts";
 import type { EcosystemNode } from "../src/lib/ecosystem-layout";
 import type { SimulationLinkDatum } from "d3-force";
 import {
@@ -62,10 +62,22 @@ test("smaller strata shows more artworks while retaining every image", async () 
     await readFile("src/data/preview_archive.json", "utf8"),
   );
   const next = strataLayout(baseline.works, 1440);
-  const area = (items: { width: number; height: number }[]) =>
-    items.reduce((n, p) => n + p.width * p.height, 0);
-  assert.equal(next.length, 125);
-  assert.ok(area(next) < area(baseline.strata.desktop) * 0.75);
+  // Compare against the old five-column scale, not saved positions that change
+  // whenever the public preview snapshot is refreshed.
+  const legacyUnit = (1440 - 6 * 4) / 5;
+  const legacyArea = baseline.works.reduce(
+    (area: number, work: ArchiveWork) => {
+      const ratio = imageRatio(work),
+        span = ratio >= 1.45 ? 2 : 1;
+      const width = legacyUnit * span + 6 * (span - 1);
+      return area + (width * width) / ratio;
+    },
+    0,
+  );
+  assert.equal(next.length, baseline.works.length);
+  assert.ok(
+    next.reduce((area, p) => area + p.width * p.height, 0) < legacyArea * 0.75,
+  );
   assert.ok(next.every((p) => p.width <= 1440 * 0.238 + 0.01));
 });
 test("thumbnail bounds stay apart after linked forces settle at several tensions", async () => {

@@ -73,7 +73,7 @@ export default function WorksBrowser({
   const [snapshot, setSnapshot] = useState(initial),
     [selected, setSelected] = useState<ArchiveWork | null>(null),
     [updated, setUpdated] = useState(false),
-    [fieldWidth, setFieldWidth] = useState(1440),
+    [fieldWidth, setFieldWidth] = useState(0),
     [error, setError] = useState("");
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -118,8 +118,10 @@ export default function WorksBrowser({
   const base = fieldWidth < 600 ? 360 : fieldWidth < 1100 ? 900 : 1440;
   const placements = useMemo(
     () =>
-      view === "strata" ? strataLayout(works, base, snapshot.layout.seed) : [],
-    [works, base, snapshot.layout.seed, view],
+      view === "strata" && fieldWidth > 0
+        ? strataLayout(works, base, snapshot.layout.seed)
+        : [],
+    [works, base, fieldWidth, snapshot.layout.seed, view],
   );
   const maxY = Math.max(1, ...placements.map((b) => b.y + b.height));
   const workMap = new Map(works.map((w) => [w.id, w]));
@@ -218,7 +220,7 @@ export default function WorksBrowser({
               >
                 <WorkImage
                   work={w}
-                  sizes="(max-width:600px) 100vw, (max-width:1100px) 40vw, 23vw"
+                  sizes="(max-width:600px) 50vw, (max-width:1100px) 40vw, 23vw"
                 />
               </button>
             ) : null;

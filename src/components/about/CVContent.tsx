@@ -1,7 +1,7 @@
 "use client";
 import { useLocale } from "@/i18n";
 import { getLocalizedValue } from "@/lib/i18n-utils";
-import { orderedSections, cvLabels } from "@/lib/cv";
+import { orderedSections, cvLabels, cvEntryText } from "@/lib/cv";
 import type { AboutInfo, Exhibition } from "@/types/artwork";
 type Item = Record<string, string>;
 export default function CVContent({
@@ -72,38 +72,7 @@ export default function CVContent({
                 <li key={item.id || i}>
                   <span className="cv-year">{item.year}</span>
                   <div>
-                    <p>
-                      {localized(
-                        item.title ||
-                          item.description ||
-                          item.name ||
-                          item.program,
-                        item.title_en ||
-                          item.description_en ||
-                          item.name_en ||
-                          item.program_en,
-                      )}
-                      {(item.venue || item.venue_en) &&
-                        `, ${localized(item.venue, item.venue_en)}`}
-                    </p>
-                    {[
-                      localized(item.role, item.role_en),
-                      localized(
-                        item.organization || item.publisher,
-                        item.organization_en || item.publisher_en,
-                      ),
-                      localized(item.location, item.location_en),
-                    ]
-                      .filter(Boolean)
-                      .map((line, j) => (
-                        <p key={j}>{line}</p>
-                      ))}
-                    {key === "projects" &&
-                      (item.description || item.description_en) && (
-                        <p>
-                          {localized(item.description, item.description_en)}
-                        </p>
-                      )}
+                    <p>{cvEntryText(item, key, locale)}</p>
                     {/^https?:\/\//.test(
                       item.url || item.external_url || "",
                     ) && (

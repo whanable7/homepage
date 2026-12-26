@@ -906,6 +906,10 @@ html {
 .cv-year {
   flex: 0 0 90px;
 }
+.cv-content li > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 .texts-index {
   max-width: 900px;
   margin: auto;
