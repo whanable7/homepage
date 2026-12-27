@@ -1,9 +1,15 @@
 {
   "id": "4986ef75-f413-4d09-acdc-9f0f83f578ad",
   "artist_name": "박정환",
+  "artist_name_en": "Jungwhan Park",
   "bio_paragraphs": [
     "Born in Seoul, Korea\nLive & Work in Seoul, Korea"
   ],
+  "bio_paragraphs_en": [
+    "Born in Seoul, Korea\nLive & Work in Seoul, Korea"
+  ],
+  "footer_bio": " ",
+  "footer_bio_en": " ",
   "education": [
     {
       "year": "2024",
@@ -16,26 +22,6 @@
       "description_en": "Seoul National University, MFA Painting, Seoul, KR"
     }
   ],
-  "contact_email": "parkmorran4@gmail.com",
-  "profile_image_url": "https://hdepkpnmmjcqejhfnevr.supabase.co/storage/v1/object/public/portfolio/originals/fbb66967-a201-46f4-80bf-bd0c6bbb2344.jpg",
-  "updated_at": "2026-03-13T08:36:48.065+00:00",
-  "cv_file_url": null,
-  "contact_phone": "+82)010.9343.7101",
-  "phone_visible": false,
-  "social_links": [
-    {
-      "url": "https://www.instagram.com/whanable/",
-      "platform": "instagram"
-    }
-  ],
-  "footer_bio": " ",
-  "artist_name_en": "Jungwhan Park",
-  "bio_paragraphs_en": [
-    "Born in Seoul, Korea\nLive & Work in Seoul, Korea"
-  ],
-  "footer_bio_en": " ",
-  "studio_address": "서울시 관악구 서울대학교74동 예술복합교육연구동 308호",
-  "studio_address_en": "308ho, 74dong, Art College, Seoul National University, Kwanak-Gu, Seoul, Korea",
   "birth_city": "서울",
   "birth_city_en": "Seoul",
   "birth_country": "대한민국",
@@ -62,6 +48,35 @@
       "title_en": "A dreaming tree, Hexagon, KR"
     }
   ],
+  "projects": [
+    {
+      "year": "2026",
+      "title": "《Field Work 필드 워크》쇼케이스",
+      "title_en": "《Field Work》Showcase",
+      "role": "「사생의 장소와 매개: 현장·사진·기억·VR을 통한 풍경 그리기」",
+      "role_en": "“Sites and Media of Sketching: Painting Landscapes through Field Observation, Photography, Memory, and VR”",
+      "organization": "머터리얼 라이브러리",
+      "organization_en": "Material Library",
+      "location": "서울대학교 예술복합연구동 오디토리엄, 서울",
+      "location_en": "Auditorium, Arts Research Building SNU, Seoul, KR",
+      "description": "",
+      "description_en": "",
+      "url": "https://materiallibrary.xyz",
+      "id": "ec44db03-2b33-4ff8-b1ba-be31c0fa0f55"
+    }
+  ],
+  "contact_email": "parkmorran4@gmail.com",
+  "phone_visible": false,
+  "studio_address": "서울시 관악구 서울대학교74동 예술복합교육연구동 308호",
+  "studio_address_en": "308ho, 74dong, Art College, Seoul National University, Kwanak-Gu, Seoul, Korea",
   "contact_note": "작품전시, 협업에 관한 문의는 이메일로 연락바랍니다. ",
-  "contact_note_en": "For inquiries about exhibitions or collaborations, please contact via e-mail."
+  "contact_note_en": "For inquiries about exhibitions or collaborations, please contact via e-mail.",
+  "social_links": [
+    {
+      "url": "https://www.instagram.com/whanable/",
+      "platform": "instagram"
+    }
+  ],
+  "profile_image_url": "https://hdepkpnmmjcqejhfnevr.supabase.co/storage/v1/object/public/portfolio/originals/fbb66967-a201-46f4-80bf-bd0c6bbb2344.jpg",
+  "cv_file_url": null
 }

@@ -1,7 +1,7 @@
 "use client";
 import { useLocale } from "@/i18n";
 import { getLocalizedValue } from "@/lib/i18n-utils";
-import { orderedSections, cvLabels } from "@/lib/cv";
+import { orderedSections, cvLabels, cvEntryText } from "@/lib/cv";
 import type { AboutInfo, Exhibition } from "@/types/artwork";
 type Item = Record<string, string>;
 export default function CVContent({
@@ -73,48 +73,22 @@ export default function CVContent({
                   <span className="cv-year">{item.year}</span>
                   <div>
                     <p>
-                      {localized(
-                        item.title ||
-                          item.description ||
-                          item.name ||
-                          item.program,
-                        item.title_en ||
-                          item.description_en ||
-                          item.name_en ||
-                          item.program_en,
+                      {cvEntryText(item, key, locale)}
+                      {/^https?:\/\//.test(
+                        item.url || item.external_url || "",
+                      ) && (
+                        <>
+                          {" "}
+                          <a
+                            href={item.url || item.external_url}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            ↗
+                          </a>
+                        </>
                       )}
-                      {(item.venue || item.venue_en) &&
-                        `, ${localized(item.venue, item.venue_en)}`}
                     </p>
-                    {[
-                      localized(item.role, item.role_en),
-                      localized(
-                        item.organization || item.publisher,
-                        item.organization_en || item.publisher_en,
-                      ),
-                      localized(item.location, item.location_en),
-                    ]
-                      .filter(Boolean)
-                      .map((line, j) => (
-                        <p key={j}>{line}</p>
-                      ))}
-                    {key === "projects" &&
-                      (item.description || item.description_en) && (
-                        <p>
-                          {localized(item.description, item.description_en)}
-                        </p>
-                      )}
-                    {/^https?:\/\//.test(
-                      item.url || item.external_url || "",
-                    ) && (
-                      <a
-                        href={item.url || item.external_url}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        ↗
-                      </a>
-                    )}
                   </div>
                 </li>
               ))}

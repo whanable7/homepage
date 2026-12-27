@@ -2,57 +2,70 @@
   {
     "id": "004da72b-4cb9-4e30-a6e1-f224822d1ced",
     "title": "마주하는 부동",
+    "title_en": "Facing Stillness",
     "venue": "국회 아트 갤러리",
+    "venue_en": "Korean National Assembly Art Gallery",
     "location": "서울",
+    "location_en": "Seoul, KR",
     "year": 2023,
     "type": "group",
     "external_url": null,
     "display_order": 0,
-    "created_at": "2026-01-26T17:00:33.416237+00:00",
-    "title_en": "Facing Stillness",
-    "venue_en": "Korean National Assembly Art Gallery",
-    "location_en": "Seoul, KR"
+    "created_at": "2026-01-26T17:00:33.416237+00:00"
   },
   {
     "id": "8f97198f-5b8e-4b8d-b900-5fd0c10a562a",
     "title": "여기, 바람이 머물다",
+    "title_en": "Where the Wind Dwells",
     "venue": "박석원 뉴스 갤러리",
+    "venue_en": "Park Sukwon News Gallery",
     "location": "제주",
+    "location_en": "Jeju, KR",
     "year": 2024,
     "type": "group",
     "external_url": null,
     "display_order": 0,
-    "created_at": "2026-01-26T11:18:44.083628+00:00",
-    "title_en": "Where the Wind Dwells",
-    "venue_en": "Park Sukwon News Gallery",
-    "location_en": "Jeju, KR"
+    "created_at": "2026-01-26T11:18:44.083628+00:00"
   },
   {
     "id": "b315a987-1d43-41cd-9c6e-843e8efdb997",
     "title": "타고난 원형  BURN BORN CYCLE",
-    "venue": "갤러리 녹초",
+    "title_en": "BURN BORN CYCLE",
+    "venue": "녹초",
+    "venue_en": "Space Noccho",
     "location": "제천",
+    "location_en": "Jecheon, KR",
     "year": 2025,
     "type": "solo",
-    "external_url": null,
+    "external_url": "",
     "display_order": 0,
-    "created_at": "2026-01-26T08:40:31.831897+00:00",
-    "title_en": "BURN BORN CYCLE",
-    "venue_en": "Gallery Noccho",
-    "location_en": "Jecheon, KR"
+    "created_at": "2026-01-26T08:40:31.831897+00:00"
   },
   {
     "id": "f54d52e3-c26a-43a0-8f19-65d9df41d974",
     "title": "박정환 전",
+    "title_en": "A Solo Presentation by Jungwhan Park",
     "venue": "Window Dol",
+    "venue_en": "Window Dol",
     "location": "서울",
+    "location_en": "Seoul",
     "year": 2025,
     "type": "popup",
     "external_url": null,
     "display_order": 0,
-    "created_at": "2026-02-04T04:50:03.28435+00:00",
-    "title_en": "A Solo Presentation by Jungwhan Park",
-    "venue_en": "Window Dol",
-    "location_en": "Seoul"
+    "created_at": "2026-02-04T04:50:03.28435+00:00"
+  },
+  {
+    "id": "36194a75-dafc-4929-9fc5-66d903dba202",
+    "title": "ALTER AIM",
+    "title_en": "ALTER AIM",
+    "venue": "서울대학교 관정갤러리",
+    "venue_en": "Kwanjeong Gallery SNU",
+    "location": "서울",
+    "location_en": "Seoul, KR",
+    "year": "2026",
+    "type": "group",
+    "external_url": "",
+    "created_at": "2026-12-26T14:58:42.780Z"
   }
 ]
