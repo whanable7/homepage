@@ -35,7 +35,7 @@ export const cvFields: Record<string, [string, string][]> = {
     ["organization", "기관"],
   ],
   awards: [
-    ["name", "수상명"],
+    ["name", "수상 · 장학금명"],
     ["organization", "기관"],
   ],
   publications: [
