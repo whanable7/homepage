@@ -17,7 +17,7 @@ export const cvLabels: Record<string, [string, string]> = {
   projects: ["프로젝트", "Projects"],
   residencies: ["레지던시", "Residencies"],
   fellowships: ["펠로십", "Fellowships"],
-  awards: ["수상", "Awards"],
+  awards: ["수상 및 장학", "Awards & Scholarships"],
   publications: ["출판", "Publications"],
 };
 export function orderedSections(order?: string[]) {
